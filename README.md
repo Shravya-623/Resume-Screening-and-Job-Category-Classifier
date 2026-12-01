@@ -1,6 +1,7 @@
 # Resume-Screening-and-Job-Category-Classifier
 Day 1-4 AI/ML project
 Predict the job category of a candidate based on the content of their resume.
+
 1.Target
 Examples:
 - Data Science
