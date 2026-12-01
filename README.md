@@ -10,3 +10,21 @@ Examples:
 - Python Developer
 - Web Designing
 - Testing
+
+- Target: Category
+
+
+
+Features: Resume text
+
+
+
+Task: Classification
+
+
+
+Model: KNN and Logistic Regression
+
+
+
+Output: Predicted job category
