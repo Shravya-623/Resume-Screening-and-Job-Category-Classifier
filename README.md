@@ -1,99 +1,108 @@
 # Resume-Screening-and-Job-Category-Classifier
-Day 1-4 AI/ML project
-Predict the job category of a candidate based on the content of their resume.
-
 # Resume Screening and Job Category Classifier
 
-## 1. Project Overview
+A machine learning project that reads a resume and predicts its job category, such as Data Science, HR, Java Developer, Python Developer, Web Designing, etc.
 
-This project uses Machine Learning and Natural Language Processing (NLP) to classify resumes into different job categories such as Data Science, HR, Java Developer, Python Developer, and other categories.
+**Live App:** Coming soon | **Dataset:** [Updated Resume Dataset (Kaggle)](https://www.kaggle.com/datasets/jillanisofttech/updated-resume-dataset)
 
-The system analyzes resume text and predicts the most suitable job category automatically.
+## Problem
 
-## 2. Problem Statement
+Recruiters receive many resumes for different job positions. Manually screening and identifying suitable job categories takes time.
 
-Recruiters receive many resumes for different job positions. Manually checking and sorting each resume is time-consuming. This project aims to automate resume classification using machine learning techniques.
+This project uses Machine Learning and Natural Language Processing (NLP) to classify resumes into their respective job categories.
 
-## 3. Dataset
+## Data
 
-- **Dataset Name:** Updated Resume Dataset
-- **Source:** Kaggle
-- **Dataset Link:** https://www.kaggle.com/datasets/jillanisofttech/updated-resume-dataset
-- **Original Records:** 962
-- **Columns:** 2
-- **Target Column:** Category
-- **Input Column:** Resume
-- **Number of Categories:** 25
+- 962 resumes in the original dataset, with 2 columns: Category and Resume.
+- 25 different job categories.
+- No missing values in the original dataset.
+- Found and removed 796 duplicate resumes.
+- Final dataset after duplicate removal: 166 resumes.
 
-After removing duplicate records, 166 records remained for model training and testing.
+## What I did
 
-## 4. Technologies Used
+1. Explored the dataset: dataset information, missing values, duplicate records and category counts.
+2. Performed EDA using bar charts, histograms and boxplots.
+3. Created numerical features: Word Count and Character Count.
+4. Identified important words in each job category using CountVectorizer.
+5. Cleaned resume text: lowercase conversion, removed URLs, email addresses, numbers and special characters.
+6. Split the dataset into 80% training data and 20% testing data.
+7. Converted resume text into numerical features using TF-IDF.
+8. Trained 3 classification models: K-Nearest Neighbors (KNN), Logistic Regression and Naive Bayes.
+9. Evaluated models using Accuracy, Precision, Recall and Macro F1-score.
+10. Compared model performance and selected the best model.
+11. Tested the trained model using new resume text.
+12. Saved the trained model and TF-IDF vectorizer using Joblib.
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Natural Language Processing (NLP)
-- TF-IDF Vectorizer
-- Regex
-- Jupyter Notebook
+## Charts
 
-## 5. Methodology
+- Number of Resumes per Job Category
+- Distribution of Resume Word Count
+- Resume Word Count by Job Category (Boxplot)
+- Distribution of Resume Character Count
+- Model Accuracy Comparison
+- Confusion Matrix
 
-1. **Data Loading:** Loaded the resume dataset using Pandas.
-2. **Data Exploration:** Analyzed the dataset and job category distribution.
-3. **Data Cleaning:** Removed duplicate records and cleaned resume text using Regex.
-4. **Feature Extraction:** Converted resume text into numerical features using TF-IDF.
-5. **Data Splitting:** Split the dataset into 80% training data and 20% testing data.
-6. **Model Training:** Trained three machine learning classification models.
-7. **Model Evaluation:** Compared the models using Accuracy, Precision, Recall, and Macro F1-score.
-8. **Prediction:** Used the best model to predict job categories for new resume text.
+## Results
 
-## 6. Machine Learning Models
-
-The following three classification models were trained:
-
-- **K-Nearest Neighbors (KNN)**
-- **Logistic Regression**
-- **Naive Bayes**
-
-## 7. Model Results
-
-| Model | Accuracy | Precision | Recall | Macro F1-score |
+| Model | Accuracy | Precision | Recall | Macro F1 |
 |---|---:|---:|---:|---:|
-| KNN | 73.5% | 61.7% | 70.0% | 0.641 |
-| Logistic Regression | 58.8% | 40.5% | 50.0% | 0.428 |
-| Naive Bayes | 41.2% | 19.6% | 28.0% | 0.219 |
+| KNN | 0.735 | 0.617 | 0.700 | 0.641 |
+| Logistic Regression | 0.588 | 0.405 | 0.500 | 0.428 |
+| Naive Bayes | 0.412 | 0.196 | 0.280 | 0.219 |
 
-### Best Model
+**Best Model:** K-Nearest Neighbors (KNN), because it achieved the highest Macro F1-score of 0.641 and accuracy of 73.5%.
 
-KNN achieved the best performance with 73.5% accuracy and a Macro F1-score of 0.641. Therefore, KNN was selected as the best-performing model.
+## My Findings
 
-## 8. Prediction
+- The dataset contains 25 different job categories.
+- Java Developer has the highest number of resumes in the original dataset.
+- Resume lengths vary across different job categories.
+- TF-IDF converts resume text into numerical features for machine learning.
+- KNN performed better than Logistic Regression and Naive Bayes.
+- KNN achieved a training Macro F1-score of 1.00 and testing Macro F1-score of 0.641, indicating a gap between training and testing performance.
 
-The trained model was tested with new resume text examples to predict job categories such as:
+## Prediction
 
-- Data Science
-- HR
-- Java Developer
-- Web Developer
+Tested the trained KNN model using new resume text.
 
-## 9. Limitations
+Example predictions:
+- Python and machine learning skills → Data Science
+- Recruitment and payroll skills → HR
+- Java and Spring Boot skills → Java Developer
 
-- The dataset contains only 166 records after duplicate removal.
-- The number of resumes varies across job categories.
-- The model may not always predict the correct category for every resume.
-- Model performance can be improved using more training data.
+## Saved Model
 
-## 10. Future Work
+- `resume_model.pkl` – Saved KNN classification model.
+- `tfidf_vectorizer.pkl` – Saved TF-IDF vectorizer.
 
-- Add more resume records to improve model performance.
-- Develop a Streamlit application for uploading PDF resumes.
-- Try advanced machine learning and deep learning models.
-- Improve prediction performance through parameter tuning.
+## How to Run
 
-## 11. Conclusion
+Install the required libraries:
 
-This project demonstrates how machine learning and NLP can be used to automate resume classification. Three classification models were trained and compared, and KNN achieved the best test performance with 73.5% accuracy.
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn joblib
+```
+
+Open Jupyter Notebook:
+
+```bash
+jupyter notebook
+```
+
+Open `RESUME.ipynb` and execute all cells.
+
+## Files
+
+- `RESUME.ipynb` – Complete project code: data loading, cleaning, EDA, feature extraction, model training, evaluation and prediction.
+- `resume_model.pkl` – Saved trained KNN model.
+- `tfidf_vectorizer.pkl` – Saved TF-IDF vectorizer.
+- Dataset – Updated Resume Dataset from Kaggle.
+
+## Tools and Technologies
+
+Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, NLP, TF-IDF, CountVectorizer, KNN, Logistic Regression, Naive Bayes, Joblib, Jupyter Notebook, GitHub.
+
+---
+
+*Built by [Your Name], BCA, Dr. B. B. Hegde First Grade College, Kundapura, during the AI/ML Project Training at MSDC, School of IT Skills, 2026.*
