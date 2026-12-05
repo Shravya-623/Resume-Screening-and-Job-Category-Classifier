@@ -105,4 +105,4 @@ Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, NLP, TF-IDF, CountVect
 
 ---
 
-*Built by [Your Name], BCA, Dr. B. B. Hegde First Grade College, Kundapura, during the AI/ML Project Training at MSDC, School of IT Skills, 2026.*
+*Built by Shravya, BCA, Dr. B. B. Hegde First Grade College, Kundapura, during the AI/ML Project Training at MSDC, School of IT Skills, 2026.*
